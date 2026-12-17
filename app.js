@@ -12,7 +12,7 @@ const CATS = [
 // 저축·투자 통장의 세부 종류 (통장의 sub 값). 없으면 '종류 미정'
 const SUBS = {
   save: ['적금', '예금', '청약', '그 외'],
-  invest: ['주식', 'ISA', '연금', '그 외']
+  invest: ['주식', 'ISA', '연금저축', 'IRP', 'CMA', '펀드', '채권', '금', '가상자산', '그 외']
 };
 const subOf = (a) => SUBS[a.cat] ? (SUBS[a.cat].includes(a.sub) ? a.sub : '종류 미정') : '';
 const INST = {
