@@ -1,7 +1,7 @@
 // 오프라인에서도 열리도록 앱 파일을 저장해 둡니다.
 // 앱 파일을 고친 뒤에는 VERSION 숫자를 올려주세요.
-const VERSION = 'budget-app-v5';
-const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const VERSION = 'budget-app-v6';
+const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './fonts/splash-regular.woff2', './fonts/splash-bold.woff2', './fonts/splash-black.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
