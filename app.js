@@ -2,13 +2,19 @@
 /* 쓸만큼(통장별 계획 가계부) — 기록은 이 기기의 localStorage에만 저장됩니다. */
 
 const KEY = 'budget-app-v1';
-const MAX_PER_CAT = 6;
+const MAX_PER_CAT = 10;
 const CATS = [
   { id: 'bank', label: '입출금' },
-  { id: 'save', label: '적금&청약' },
+  { id: 'save', label: '저축' },
   { id: 'invest', label: '투자' },
   { id: 'etc', label: '기타' }
 ];
+// 저축·투자 통장의 세부 종류 (통장의 sub 값). 없으면 '종류 미정'
+const SUBS = {
+  save: ['적금', '예금', '청약', '그 외'],
+  invest: ['주식', 'ISA', '연금', '그 외']
+};
+const subOf = (a) => SUBS[a.cat] ? (SUBS[a.cat].includes(a.sub) ? a.sub : '종류 미정') : '';
 const INST = {
   bank: ['신한은행', '국민은행', '하나은행', '농협은행', '우리은행', '기업은행', '카카오뱅크', '토스뱅크', '케이뱅크', 'SC제일은행', '수협은행', '우체국', '새마을금고', '신협', '부산은행', 'iM뱅크', '광주은행', '경남은행'],
   sec: ['미래에셋증권', '삼성증권', '한국투자증권', 'KB증권', 'NH투자증권', '키움증권', '신한투자증권', '토스증권', '카카오페이증권', '대신증권', '하나증권', '메리츠증권'],
@@ -58,6 +64,7 @@ const ico = {
   gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D7552" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
   up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#47546C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  pencil: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
   tick: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
 };
 
@@ -107,9 +114,9 @@ let today = rollForward();
 save();
 
 const ui = {
-  month: today, cat: 'bank', screen: 'home', acc: null, dTab: 'history', filter: 'all',
+  month: today, cat: 'bank', sub: '', screen: 'home', acc: null, dTab: 'history', filter: 'all',
   sheet: null, bankTab: 'bank', fType: 'out',
-  f: { memo: '', amt: '', day: '', name: '', bank: '', cat: 'bank' },
+  f: { memo: '', amt: '', day: '', name: '', bank: '', cat: 'bank', sub: '', edit: '' },
   lastKey: ''
 };
 const clearForm = () => { ui.f.memo = ''; ui.f.amt = ''; ui.f.day = ''; };
@@ -142,8 +149,8 @@ function header() {
     const a = db.accounts.find((x) => x.id === ui.acc);
     return `<header><div class="hrow">
       <button class="icon-btn" data-act="home" aria-label="뒤로" style="margin-left:-10px">${ico.left}</button>
-      <div style="min-width:0"><div style="font-size:18px;font-weight:800">${esc(a.name)}</div><div class="sm muted">${catLabel(a.cat)} · ${monthName(ui.month)}</div></div>
-    </div>${badge}</header>`;
+      <div style="min-width:0"><div style="font-size:18px;font-weight:800">${esc(a.name)}</div><div class="sm muted">${catLabel(a.cat)}${subOf(a) ? ' · ' + subOf(a) : ''} · ${monthName(ui.month)}</div></div>
+    </div>${badge || (isCurrent() ? `<button class="icon-btn" data-act="editAcc" aria-label="통장 정보 수정" style="margin-right:-10px">${ico.pencil}</button>` : '')}</header>`;
   }
   const keys = Object.keys(db.months).sort();
   return `<header><div class="hrow">
@@ -163,11 +170,16 @@ function home() {
   const ct = addUp(inCat);
   const nextLabel = monthOnly(addMonth(ui.month, 1));
   const full = countOf(ui.cat) >= MAX_PER_CAT;
+  const subs = SUBS[ui.cat] ? SUBS[ui.cat].concat('종류 미정').filter((n) => inCat.some((x) => subOf(x.a) === n)) : [];
+  if (ui.sub && !subs.includes(ui.sub)) ui.sub = '';
+  const subSums = subs.map((n) => ({ n, b: inCat.filter((x) => subOf(x.a) === n).reduce((t, x) => t + x.s.balance, 0) }));
+  const shown = ui.sub ? inCat.filter((x) => subOf(x.a) === ui.sub) : inCat;
+  const cc = `--cc:var(--c-${ui.cat})`;
 
-  const accounts = inCat.map(({ a, s }) => `
+  const accounts = shown.map(({ a, s }) => `
     <button class="acc" data-act="openAcc" data-arg="${esc(a.id)}">
       <div class="between" style="width:100%;align-items:flex-start">
-        <div class="hrow" style="gap:10px">${markHtml(a.bank)}<div style="min-width:0"><div style="font-size:15px;font-weight:700">${esc(a.name)}</div><div class="sm muted" style="margin-top:2px">${esc(a.bank)}</div></div></div>
+        <div class="hrow" style="gap:10px">${markHtml(a.bank)}<div style="min-width:0"><div style="font-size:15px;font-weight:700">${esc(a.name)}</div><div class="sm muted" style="margin-top:2px">${esc(a.bank)}${subOf(a) ? ' · ' + subOf(a) : ''}</div></div></div>
         <div style="text-align:right"><div class="num" style="font-size:18px;font-weight:800">${won(s.balance)}</div><div class="num sm in" style="font-weight:700;margin-top:2px">쓸 수 있는 돈 ${signed(s.avail)}</div></div>
       </div>
       <div class="amts num"><span class="in">${pos(s.inS)}</span><span>${neg(s.outS)}</span><span class="pl">예정 ${neg(s.plS)}</span></div>
@@ -182,10 +194,10 @@ function home() {
     <div class="between"><span style="font-size:14px;font-weight:700">예정 빼고 쓸 수 있는 돈</span><span class="num" style="font-size:17px;font-weight:800;color:#8AF0CA">${signed(tot.b - tot.p)}</span></div>
   </section>
   <nav class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))" aria-label="통장 종류">
-    ${CATS.map((c) => `<button class="${c.id === ui.cat ? 'on' : ''}" data-act="cat" data-arg="${c.id}"><span style="font-size:13px">${c.label}</span><small class="num">${countOf(c.id)}/${MAX_PER_CAT}</small></button>`).join('')}
+    ${CATS.map((c) => `<button class="${c.id === ui.cat ? 'on' : ''}" style="--cc:var(--c-${c.id})" data-act="cat" data-arg="${c.id}"><span class="cat-name">${c.label}</span><small class="num">${countOf(c.id)}/${MAX_PER_CAT}</small></button>`).join('')}
   </nav>
-  <section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
-    <div><div style="font-size:14px;font-weight:700;color:#47546C">${catLabel(ui.cat)} 통장 합계</div><div class="big num">${won(ct.b)}</div></div>
+  <section class="card cat-card" style="padding:20px;display:flex;flex-direction:column;gap:14px;${cc}">
+    <div><div class="cat-title">${catLabel(ui.cat)} 통장 합계</div><div class="big num">${won(ct.b)}</div>${subSums.length ? `<div class="sub-sums num">${subSums.map((x) => `<span>${x.n} <b>${won(x.b)}</b></span>`).join('')}</div>` : ''}</div>
     <div class="grid3">
       <div class="stat"><div class="k">이번달 들어옴</div><div class="v num in">${pos(ct.i)}</div></div>
       <div class="stat"><div class="k">이번달 나감</div><div class="v num">${neg(ct.o)}</div></div>
@@ -195,8 +207,9 @@ function home() {
     <div class="next-box"><span>${nextLabel} 사용 계획</span><span class="num" style="font-size:14px;font-weight:800">${won(ct.n)}</span></div>
   </section>
   ${inCat.length ? '' : `<div class="empty" style="border:1.5px dashed #B7C3DB;border-radius:18px">${isCurrent() ? '아직 추가한 통장이 없어요.<br>아래 버튼으로 첫 통장을 추가해 보세요.' : '이 달에는 기록된 통장이 없어요'}</div>`}
+  ${subs.length > 1 ? `<div class="chips sub-chips" style="${cc}">${['', ...subs].map((n) => `<button class="chip ${ui.sub === n ? 'on' : ''}" data-act="sub" data-arg="${n}">${n || '전체'}</button>`).join('')}</div>` : ''}
   <div style="display:flex;flex-direction:column;gap:10px">${accounts}</div>
-  ${isCurrent() ? `<button class="btn-dash" data-act="openAccount" ${full ? 'disabled' : ''}>${ico.plus}${full ? catLabel(ui.cat) + ' 통장은 6개까지예요' : catLabel(ui.cat) + ' 통장 추가 (' + countOf(ui.cat) + '/' + MAX_PER_CAT + ')'}</button>` : ''}`;
+  ${isCurrent() ? `<button class="btn-dash" data-act="openAccount" ${full ? 'disabled' : ''}>${ico.plus}${full ? catLabel(ui.cat) + ' 통장은 ' + MAX_PER_CAT + '개까지예요' : catLabel(ui.cat) + ' 통장 추가 (' + countOf(ui.cat) + '/' + MAX_PER_CAT + ')'}</button>` : ''}`;
 }
 
 function detail() {
@@ -296,7 +309,7 @@ function detail() {
 
   return `
   <section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
-    <div class="hrow" style="gap:8px">${markHtml(a.bank, 's')}<span class="sm muted" style="font-size:13px">${esc(a.bank)} · ${esc(a.name)}</span></div>
+    <div class="hrow" style="gap:8px">${markHtml(a.bank, 's')}<span class="sm muted" style="font-size:13px">${esc(a.bank)} · ${esc(a.name)}${subOf(a) ? ' · ' + subOf(a) : ''}</span></div>
     <div class="num" style="font-size:32px;font-weight:800;letter-spacing:-0.8px">${won(s.balance)}</div>
     <div class="grid2">
       <div class="stat o"><div class="k">나갈 예정</div><div class="v num pl" style="font-size:14px">${neg(s.plS)}</div></div>
@@ -313,23 +326,28 @@ function detail() {
 function sheet() {
   const closeBtn = `<button type="button" class="icon-btn" data-act="closeSheet" aria-label="닫기" style="margin-right:-10px">${ico.close}</button>`;
   if (ui.sheet === 'account') {
+    const ed = ui.f.edit ? db.accounts.find((x) => x.id === ui.f.edit) : null;
+    const isFull = (id) => countOf(id) >= MAX_PER_CAT && !(ed && ed.cat === id);
     return `<div class="sheet-bg" data-act="bgClose"><form class="sheet" data-form="account">
-      <div class="between"><h2>통장 추가</h2>${closeBtn}</div>
+      <div class="between"><h2>${ed ? '통장 정보 수정' : '통장 추가'}</h2>${closeBtn}</div>
       <div class="grid3" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-        ${CATS.map((c) => `<button type="button" class="opt ${ui.f.cat === c.id ? 'on' : ''}" data-act="pickCat" data-arg="${c.id}" ${countOf(c.id) >= MAX_PER_CAT ? 'disabled' : ''}>${c.label}<small class="num">${countOf(c.id)}/${MAX_PER_CAT}</small></button>`).join('')}
+        ${CATS.map((c) => `<button type="button" class="opt ${ui.f.cat === c.id ? 'on' : ''}" style="--cc:var(--c-${c.id})" data-act="pickCat" data-arg="${c.id}" ${isFull(c.id) ? 'disabled' : ''}>${c.label}<small class="num">${countOf(c.id)}/${MAX_PER_CAT}</small></button>`).join('')}
       </div>
+      ${SUBS[ui.f.cat] ? `<div class="f" style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text2)">${catLabel(ui.f.cat)} 종류
+        <div class="chips" style="--cc:var(--c-${ui.f.cat});flex-wrap:wrap">${SUBS[ui.f.cat].map((n) => `<button type="button" class="chip ${ui.f.sub === n ? 'on' : ''}" data-act="pickSub" data-arg="${n}">${n}</button>`).join('')}</div>
+      </div>` : ''}
       <label class="f">통장 이름<input data-f="name" value="${esc(ui.f.name)}" placeholder="예: 여행 적금" autocomplete="off"></label>
       <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#47546C">은행·증권사
         <button type="button" class="field" data-act="openBank">${ui.f.bank ? markHtml(ui.f.bank, 's') : ''}<span style="flex:1;font-size:15px;color:${ui.f.bank ? '#141B2D' : '#8790A3'}">${ui.f.bank ? esc(ui.f.bank) : '눌러서 선택하기'}</span>${ico.right}</button>
       </div>
-      <label class="f">현재 잔액(원)<input data-f="amt" value="${esc(ui.f.amt)}" inputmode="numeric" placeholder="0"></label>
-      <button type="submit" class="btn" style="min-height:52px">추가하기</button>
+      ${ed ? '<div class="note">잔액은 거래내역으로 계산돼서 여기서는 바꾸지 않아요. 입금·출금 기록으로 맞춰 주세요.</div>' : `<label class="f">현재 잔액(원)<input data-f="amt" value="${esc(ui.f.amt)}" inputmode="numeric" placeholder="0"></label>`}
+      <button type="submit" class="btn" style="min-height:52px">${ed ? '저장하기' : '추가하기'}</button>
     </form></div>`;
   }
   if (ui.sheet === 'bank') {
     return `<div class="sheet-bg" data-act="bgClose"><div class="sheet tall">
       <div class="between" style="padding:16px 20px 6px">
-        <div class="hrow"><button type="button" class="icon-btn" data-act="openAccountBack" aria-label="통장 추가로 돌아가기" style="margin-left:-12px">${ico.left}</button><h2>은행/증권사 선택</h2></div>${closeBtn}
+        <div class="hrow"><button type="button" class="icon-btn" data-act="openAccountBack" aria-label="돌아가기" style="margin-left:-12px">${ico.left}</button><h2>은행/증권사 선택</h2></div>${closeBtn}
       </div>
       <div class="btabs" role="tablist">${[['bank', '은행'], ['sec', '증권사'], ['etc', '페이·기타']].map(([id, l]) => `<button class="${ui.bankTab === id ? 'on' : ''}" data-act="bankTab" data-arg="${id}">${l}</button>`).join('')}</div>
       <div class="tiles">${INST[ui.bankTab].map((n) => `<button class="tile ${ui.f.bank === n ? 'on' : ''}" data-act="pickBank" data-arg="${esc(n)}">${markHtml(n)}<span>${esc(n)}</span></button>`).join('')}</div>
@@ -375,18 +393,24 @@ function render() {
 const act = {
   prevMonth: () => { ui.month = addMonth(ui.month, -1); },
   nextMonth: () => { ui.month = addMonth(ui.month, 1); },
-  cat: (id) => { ui.cat = id; },
+  cat: (id) => { ui.cat = id; ui.sub = ''; },
+  sub: (n) => { ui.sub = n || ''; },
   openAcc: (id) => { ui.screen = 'detail'; ui.acc = id; ui.dTab = 'history'; ui.filter = 'all'; clearForm(); },
   home: () => { ui.screen = 'home'; clearForm(); },
   dTab: (id) => { ui.dTab = id; clearForm(); },
   filter: (id) => { ui.filter = id; },
   openSettings: () => { ui.sheet = 'settings'; },
-  openAccount: () => { ui.sheet = 'account'; ui.f = { memo: '', amt: '', day: '', name: '', bank: '', cat: ui.cat }; },
+  openAccount: () => { ui.sheet = 'account'; ui.f = { memo: '', amt: '', day: '', name: '', bank: '', cat: ui.cat, sub: ui.sub && ui.sub !== '종류 미정' ? ui.sub : '', edit: '' }; },
+  editAcc: () => {
+    const a = db.accounts.find((x) => x.id === ui.acc);
+    ui.sheet = 'account'; ui.f = { memo: '', amt: '', day: '', name: a.name, bank: a.bank, cat: a.cat, sub: a.sub || '', edit: a.id };
+  },
   openAccountBack: () => { ui.sheet = 'account'; },
   openEntry: () => { ui.sheet = 'entry'; ui.fType = 'out'; clearForm(); },
   closeSheet: () => { ui.sheet = null; clearForm(); },
   bgClose: (arg, e) => { if (e.target.classList.contains('sheet-bg')) { ui.sheet = null; clearForm(); } else return false; },
-  pickCat: (id) => { ui.f.cat = id; },
+  pickCat: (id) => { ui.f.cat = id; if (!SUBS[id] || !SUBS[id].includes(ui.f.sub)) ui.f.sub = ''; },
+  pickSub: (n) => { ui.f.sub = ui.f.sub === n ? '' : n; },
   openBank: () => { ui.sheet = 'bank'; ui.bankTab = ui.f.cat === 'invest' ? 'sec' : (ui.f.cat === 'etc' ? 'etc' : 'bank'); },
   bankTab: (id) => { ui.bankTab = id; },
   pickBank: (name) => { ui.f.bank = name; ui.sheet = 'account'; },
@@ -433,12 +457,21 @@ const forms = {
     const name = ui.f.name.trim();
     if (!name) return alert('통장 이름을 적어주세요.');
     if (!ui.f.bank) return alert('은행·증권사를 골라주세요.');
-    if (countOf(ui.f.cat) >= MAX_PER_CAT) return alert(catLabel(ui.f.cat) + ' 통장은 6개까지 추가할 수 있어요.');
+    const sub = SUBS[ui.f.cat] && SUBS[ui.f.cat].includes(ui.f.sub) ? ui.f.sub : '';
+    const ed = ui.f.edit ? db.accounts.find((x) => x.id === ui.f.edit) : null;
+    if ((!ed || ed.cat !== ui.f.cat) && countOf(ui.f.cat) >= MAX_PER_CAT) return alert(catLabel(ui.f.cat) + ' 통장은 ' + MAX_PER_CAT + '개까지 만들 수 있어요.');
+    if (ed) {
+      ed.name = name; ed.bank = ui.f.bank; ed.cat = ui.f.cat;
+      if (sub) ed.sub = sub; else delete ed.sub;
+      save();
+      ui.cat = ed.cat; ui.sub = ''; ui.sheet = null; ui.f.edit = ''; ui.f.name = ''; ui.f.bank = '';
+      return;
+    }
     const id = 'a' + Date.now().toString(36);
-    db.accounts.push({ id, cat: ui.f.cat, name, bank: ui.f.bank });
+    db.accounts.push(sub ? { id, cat: ui.f.cat, name, bank: ui.f.bank, sub } : { id, cat: ui.f.cat, name, bank: ui.f.bank });
     db.months[today][id] = { balance: num(ui.f.amt), entries: [], plans: [] };
     save();
-    ui.cat = ui.f.cat; ui.sheet = null; ui.f.name = ''; ui.f.bank = ''; ui.f.amt = '';
+    ui.cat = ui.f.cat; ui.sub = ''; ui.sheet = null; ui.f.name = ''; ui.f.bank = ''; ui.f.amt = '';
   },
   entry: () => {
     const amt = num(ui.f.amt);

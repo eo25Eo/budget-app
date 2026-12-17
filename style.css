@@ -14,6 +14,11 @@
   --in: #0D7552;          /* 들어온 돈 */
   --pl: #C2510A;          /* 나갈 예정 */
   --pl-bg: #FFF0E4;
+  /* 통장 종류별 작은 색 포인트 (초록·주황과 겹치지 않게) */
+  --c-bank: #2C55C9;      /* 입출금 블루 */
+  --c-save: #0B7E8C;      /* 저축 청록 */
+  --c-invest: #6B47D6;    /* 투자 보라 */
+  --c-etc: #5B6B8C;       /* 기타 회청 */
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--bg); }
@@ -46,7 +51,16 @@ h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
 
 .seg { display: grid; gap: 6px; background: var(--bg-accent); padding: 4px; border-radius: 14px; }
 .seg button { border: 0; min-height: 44px; border-radius: 11px; background: transparent; color: var(--text2); font-size: 14px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 2px; }
-.seg button.on { background: var(--blue); color: #FFFFFF; box-shadow: 0 2px 6px rgba(44,85,201,.25); }
+.seg button.on { background: var(--cc, var(--blue)); color: #FFFFFF; box-shadow: 0 2px 6px rgba(20,27,45,.18); }
+.cat-name { font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
+.cat-name::before { content: ''; width: 7px; height: 7px; border-radius: 4px; background: var(--cc); flex: none; }
+.seg button.on .cat-name::before { background: #FFFFFF; }
+.cat-card { box-shadow: inset 0 4px 0 var(--cc); }
+.cat-title { font-size: 14px; font-weight: 700; color: var(--text2); display: flex; align-items: center; gap: 6px; }
+.cat-title::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: var(--cc); }
+.sub-sums { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; color: var(--text2); }
+.sub-sums b { color: var(--text); font-weight: 700; }
+.sub-chips { flex-wrap: wrap; }
 .seg small { font-size: 11px; font-weight: 500; opacity: .8; }
 
 .stat { background: var(--fill); border-radius: 12px; padding: 10px 8px; }
@@ -79,7 +93,7 @@ h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
 
 .chips { display: flex; gap: 6px; }
 .chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; }
-.chip.on, .opt.on { background: var(--blue); color: #FFFFFF; border-color: var(--blue); }
+.chip.on, .opt.on { background: var(--cc, var(--blue)); color: #FFFFFF; border-color: var(--cc, var(--blue)); }
 .opt { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .opt small { font-size: 10px; font-weight: 500; }
 
