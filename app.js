@@ -43,8 +43,8 @@ const lum = (hex) => {
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 };
 const instOf = (name) => {
-  const bg = BRAND[name] || '#8A8D91';
-  const fg = lum(bg) > 0.3 ? '#17191C' : '#FFFFFF';
+  const bg = BRAND[name] || '#8790A3';
+  const fg = lum(bg) > 0.3 ? '#141B2D' : '#FFFFFF';
   const mark = /^[A-Za-z]/.test(name) ? name.replace(/[^A-Za-z]/g, '').slice(0, 2) : String(name).slice(0, 1);
   return { mark, bg, fg };
 };
@@ -53,11 +53,11 @@ const ico = {
   left: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
   right: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-  x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5A6479" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-  down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
-  up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3C4043" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  down: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D7552" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  up: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38415A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
   tick: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
 };
 
@@ -171,30 +171,30 @@ function home() {
         <div style="text-align:right"><div class="num" style="font-size:18px;font-weight:800">${won(s.balance)}</div><div class="num sm in" style="font-weight:700;margin-top:2px">쓸 수 있는 돈 ${signed(s.avail)}</div></div>
       </div>
       <div class="amts num"><span class="in">${pos(s.inS)}</span><span>${neg(s.outS)}</span><span class="pl">예정 ${neg(s.plS)}</span></div>
-      <div class="plan" style="width:100%"><span style="color:#3C4043">${s.nextN ? nextLabel + ' 계획 ' + s.nextN + '건' : nextLabel + ' 계획 아직 없음'}</span><span class="num nx" style="font-weight:700">${s.nextN ? won(s.next) : '작성하기'}</span></div>
+      <div class="plan" style="width:100%"><span style="color:#38415A">${s.nextN ? nextLabel + ' 계획 ' + s.nextN + '건' : nextLabel + ' 계획 아직 없음'}</span><span class="num nx" style="font-weight:700">${s.nextN ? won(s.next) : '작성하기'}</span></div>
     </button>`).join('');
 
   return `
   <section class="dark">
     <div class="between"><span class="sub">통장 전체 금액</span><span class="num" style="font-size:22px;font-weight:800">${won(tot.b)}</span></div>
-    <div class="between"><span class="sub">나갈 예정인 돈</span><span class="num" style="font-size:14px;font-weight:700;color:#FFB37A">${neg(tot.p)}</span></div>
+    <div class="between"><span class="sub">나갈 예정인 돈</span><span class="num" style="font-size:14px;font-weight:700;color:#FFB680">${neg(tot.p)}</span></div>
     <div class="line"></div>
-    <div class="between"><span style="font-size:14px;font-weight:700">예정 빼고 쓸 수 있는 돈</span><span class="num" style="font-size:17px;font-weight:800;color:#7EE0B5">${signed(tot.b - tot.p)}</span></div>
+    <div class="between"><span style="font-size:14px;font-weight:700">예정 빼고 쓸 수 있는 돈</span><span class="num" style="font-size:17px;font-weight:800;color:#7FE3B8">${signed(tot.b - tot.p)}</span></div>
   </section>
   <nav class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))" aria-label="통장 종류">
     ${CATS.map((c) => `<button class="${c.id === ui.cat ? 'on' : ''}" data-act="cat" data-arg="${c.id}"><span style="font-size:13px">${c.label}</span><small class="num">${countOf(c.id)}/${MAX_PER_CAT}</small></button>`).join('')}
   </nav>
   <section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
-    <div><div style="font-size:14px;font-weight:700;color:#3C4043">${catLabel(ui.cat)} 통장 합계</div><div class="big num">${won(ct.b)}</div></div>
+    <div><div style="font-size:14px;font-weight:700;color:#38415A">${catLabel(ui.cat)} 통장 합계</div><div class="big num">${won(ct.b)}</div></div>
     <div class="grid3">
       <div class="stat"><div class="k">이번달 들어옴</div><div class="v num in">${pos(ct.i)}</div></div>
       <div class="stat"><div class="k">이번달 나감</div><div class="v num">${neg(ct.o)}</div></div>
       <div class="stat o"><div class="k">나갈 예정</div><div class="v num pl">${neg(ct.p)}</div></div>
     </div>
-    <div class="between" style="border-top:1px solid #EFEDE8;padding-top:12px"><span style="font-size:14px;font-weight:700">예정 빼고 쓸 수 있는 돈</span><span class="num in" style="font-size:17px;font-weight:800">${signed(ct.b - ct.p)}</span></div>
+    <div class="between" style="border-top:1px solid #E8ECF2;padding-top:12px"><span style="font-size:14px;font-weight:700">예정 빼고 쓸 수 있는 돈</span><span class="num in" style="font-size:17px;font-weight:800">${signed(ct.b - ct.p)}</span></div>
     <div class="next-box"><span>${nextLabel} 사용 계획</span><span class="num" style="font-size:14px;font-weight:800">${won(ct.n)}</span></div>
   </section>
-  ${inCat.length ? '' : `<div class="empty" style="border:1.5px dashed #C4C1B8;border-radius:18px">${isCurrent() ? '아직 추가한 통장이 없어요.<br>아래 버튼으로 첫 통장을 추가해 보세요.' : '이 달에는 기록된 통장이 없어요'}</div>`}
+  ${inCat.length ? '' : `<div class="empty" style="border:1.5px dashed #BCC4D2;border-radius:18px">${isCurrent() ? '아직 추가한 통장이 없어요.<br>아래 버튼으로 첫 통장을 추가해 보세요.' : '이 달에는 기록된 통장이 없어요'}</div>`}
   <div style="display:flex;flex-direction:column;gap:10px">${accounts}</div>
   ${isCurrent() ? `<button class="btn-dash" data-act="openAccount" ${full ? 'disabled' : ''}>${ico.plus}${full ? catLabel(ui.cat) + ' 통장은 6개까지예요' : catLabel(ui.cat) + ' 통장 추가 (' + countOf(ui.cat) + '/' + MAX_PER_CAT + ')'}</button>` : ''}`;
 }
@@ -224,7 +224,7 @@ function detail() {
       lastDay = label;
       const isIn = e.t === 'in';
       return head + `<button class="tx" ${cur ? `data-act="delEntry" data-arg="${i}"` : 'disabled style="opacity:1;cursor:default"'}>
-        <span class="ic" style="background:${isIn ? '#E3F4EC' : '#ECEBE7'}">${isIn ? ico.down : ico.up}</span>
+        <span class="ic" style="background:${isIn ? '#E1F3EB' : '#E7EBF1'}">${isIn ? ico.down : ico.up}</span>
         <span class="m"><div>${esc(e.memo)}</div><div class="sm muted">${isIn ? '입금' : (e.fromPlan ? '출금 · 계획한 지출' : '출금')}</div></span>
         <span class="r"><div class="a num ${isIn ? 'in' : ''}">${isIn ? '+' : '−'}${won(e.amt)}</div><div class="sm muted num">잔액 ${signed(af)}</div></span>
       </button>`;
@@ -240,9 +240,9 @@ function detail() {
       <div class="stat w"><div class="k">${mShort} 나간 돈</div><div class="v num" style="font-size:16px">${neg(s.outS)}</div></div>
     </div>
     ${pend.length && ui.filter !== 'in' ? `<div class="pend">
-      <div class="sm" style="font-weight:700;color:#8A3A06;padding:8px 0 2px">나갈 예정 · 아직 안 나간 돈</div>
+      <div class="sm" style="font-weight:700;color:#8F3A05;padding:8px 0 2px">나갈 예정 · 아직 안 나간 돈</div>
       ${pend.map(({ e, i }) => `<div class="prow">
-        <div style="flex:1;min-width:0"><div class="t">${esc(e.memo)}</div><div class="sm" style="color:#8A3A06">${e.day ? mShort + ' ' + e.day + '일 예정' : '날짜 미정'}</div></div>
+        <div style="flex:1;min-width:0"><div class="t">${esc(e.memo)}</div><div class="sm" style="color:#8F3A05">${e.day ? mShort + ' ' + e.day + '일 예정' : '날짜 미정'}</div></div>
         <span class="num pl" style="font-size:14px;font-weight:700">${neg(e.amt)}</span>
         ${cur ? `<button class="small-btn" data-act="donePlan" data-arg="${i}">나감</button><button class="x-btn" data-act="delPending" data-arg="${i}" aria-label="예정 지우기">${ico.x}</button>` : ''}
       </div>`).join('')}
@@ -262,15 +262,15 @@ function detail() {
     <section class="card" style="display:flex;flex-direction:column;gap:10px">
       <div class="between"><h2>${mShort} 계획 진행</h2><span class="sm muted num">${planned.filter((e) => e.t === 'out').length} / ${planned.length}건 완료</span></div>
       <div class="bar"><div style="width:${pct}%"></div></div>
-      <div class="between num" style="font-size:13px"><span style="color:#3C4043">쓴 돈 <b>${won(doneSum)}</b></span><span class="pl">남은 예정 <b>${won(allSum - doneSum)}</b></span></div>
+      <div class="between num" style="font-size:13px"><span style="color:#38415A">쓴 돈 <b>${won(doneSum)}</b></span><span class="pl">남은 예정 <b>${won(allSum - doneSum)}</b></span></div>
       ${planned.length ? planned.slice().sort((x, y) => (x.day || 99) - (y.day || 99)).map((e) => {
         const ok = e.t === 'out';
         return `<div class="prow"><span class="check ${ok ? 'on' : ''}">${ok ? ico.tick : ''}</span>
-          <div style="flex:1;min-width:0"><div class="t" style="${ok ? 'color:#5F6368' : ''}">${esc(e.memo)}</div><div class="sm muted">${(e.day ? e.day + '일' : '날짜 미정') + (ok ? ' · 나감' : ' · 남음')}</div></div>
-          <span class="num" style="font-size:14px;font-weight:700;${ok ? 'color:#5F6368' : ''}">${won(e.amt)}</span></div>`;
+          <div style="flex:1;min-width:0"><div class="t" style="${ok ? 'color:#5A6479' : ''}">${esc(e.memo)}</div><div class="sm muted">${(e.day ? e.day + '일' : '날짜 미정') + (ok ? ' · 나감' : ' · 남음')}</div></div>
+          <span class="num" style="font-size:14px;font-weight:700;${ok ? 'color:#5A6479' : ''}">${won(e.amt)}</span></div>`;
       }).join('') : '<div class="empty" style="padding:10px 0;font-size:13px">이번달에 넘어온 계획이 없어요</div>'}
     </section>
-    <section class="card" style="display:flex;flex-direction:column;gap:4px;border:2px solid #1E3A8A">
+    <section class="card" style="display:flex;flex-direction:column;gap:4px;border:2px solid #2C55C9">
       <div class="between" style="align-items:flex-start">
         <div><h2>${nextLabel} 계획표</h2><div class="sm muted" style="margin-top:2px">어디에 얼마 쓸지 미리 적어두기</div></div>
         <div style="text-align:right"><div style="font-size:11px" class="muted">계획 합계</div><div class="num nx" style="font-size:20px;font-weight:800">${won(nextSum)}</div></div>
@@ -282,7 +282,7 @@ function detail() {
         <span class="num" style="font-size:14px;font-weight:700">${won(p.amt)}</span>
         ${cur ? `<button class="x-btn" data-act="delPlan" data-arg="${i}" aria-label="계획 지우기">${ico.x}</button>` : ''}
       </div>`).join('') : '<div class="empty" style="padding:14px 0;font-size:13px">아직 적어둔 계획이 없어요</div>'}
-      ${cur ? `<form data-form="plan" style="border-top:1px dashed #C4C1B8;margin-top:6px;padding-top:12px;display:flex;flex-direction:column;gap:8px">
+      ${cur ? `<form data-form="plan" style="border-top:1px dashed #BCC4D2;margin-top:6px;padding-top:12px;display:flex;flex-direction:column;gap:8px">
         <div class="frow">
           <label class="f" style="flex:1.5">어디에<input data-f="memo" value="${esc(ui.f.memo)}" placeholder="예: 관리비" autocomplete="off"></label>
           <label class="f" style="flex:1.2">얼마(원)<input data-f="amt" value="${esc(ui.f.amt)}" inputmode="numeric" placeholder="0"></label>
@@ -319,8 +319,8 @@ function sheet() {
         ${CATS.map((c) => `<button type="button" class="opt ${ui.f.cat === c.id ? 'on' : ''}" data-act="pickCat" data-arg="${c.id}" ${countOf(c.id) >= MAX_PER_CAT ? 'disabled' : ''}>${c.label}<small class="num">${countOf(c.id)}/${MAX_PER_CAT}</small></button>`).join('')}
       </div>
       <label class="f">통장 이름<input data-f="name" value="${esc(ui.f.name)}" placeholder="예: 여행 적금" autocomplete="off"></label>
-      <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5F6368">은행·증권사
-        <button type="button" class="field" data-act="openBank">${ui.f.bank ? markHtml(ui.f.bank, 's') : ''}<span style="flex:1;font-size:15px;color:${ui.f.bank ? '#17191C' : '#8A8D91'}">${ui.f.bank ? esc(ui.f.bank) : '눌러서 선택하기'}</span>${ico.right}</button>
+      <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5A6479">은행·증권사
+        <button type="button" class="field" data-act="openBank">${ui.f.bank ? markHtml(ui.f.bank, 's') : ''}<span style="flex:1;font-size:15px;color:${ui.f.bank ? '#141B2D' : '#8790A3'}">${ui.f.bank ? esc(ui.f.bank) : '눌러서 선택하기'}</span>${ico.right}</button>
       </div>
       <label class="f">현재 잔액(원)<input data-f="amt" value="${esc(ui.f.amt)}" inputmode="numeric" placeholder="0"></label>
       <button type="submit" class="btn" style="min-height:52px">추가하기</button>
