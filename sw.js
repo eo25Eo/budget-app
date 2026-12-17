@@ -1,6 +1,6 @@
 // 오프라인에서도 열리도록 앱 파일을 저장해 둡니다.
 // 앱 파일을 고친 뒤에는 VERSION 숫자를 올려주세요.
-const VERSION = 'budget-app-v2';
+const VERSION = 'budget-app-v3';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

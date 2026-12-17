@@ -99,3 +99,13 @@ label.f input, .field { height: 46px; border: 1px solid #D3D9E3; border-radius: 
 .tile { min-height: 88px; border-radius: 14px; border: 2px solid #E8ECF2; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px 4px; font-size: 12px; font-weight: 500; }
 .tile.on { border-color: #1D2D50; background: #EDF0F5; }
 .note { font-size: 12px; color: #5A6479; line-height: 1.6; }
+
+/* 앱 표지 화면 */
+#splash { position: fixed; inset: 0; z-index: 100; background: #1D2D50; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom); transition: opacity .35s ease; }
+#splash.hide { opacity: 0; pointer-events: none; }
+.splash-icon { width: 104px; height: 104px; margin-bottom: 14px; animation: splash-in .5s ease-out both; }
+.splash-name { font-size: 34px; font-weight: 800; letter-spacing: -1px; animation: splash-in .5s .08s ease-out both; }
+.splash-tag { font-size: 15px; color: #B9C3D8; animation: splash-in .5s .16s ease-out both; }
+.splash-foot { position: absolute; bottom: calc(36px + env(safe-area-inset-bottom)); font-size: 12px; color: #7C8BB0; letter-spacing: .5px; }
+@keyframes splash-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .splash-icon, .splash-name, .splash-tag { animation: none; } #splash { transition: none; } }

@@ -1,5 +1,5 @@
 'use strict';
-/* 통장 가계부 — 기록은 이 기기의 localStorage에만 저장됩니다. */
+/* 계획부(통장별 계획 가계부) — 기록은 이 기기의 localStorage에만 저장됩니다. */
 
 const KEY = 'budget-app-v1';
 const MAX_PER_CAT = 6;
@@ -407,7 +407,7 @@ const act = {
     save(); ui.screen = 'home'; ui.acc = null;
   },
   exportData: async () => {
-    const name = '가계부-백업-' + new Date().toISOString().slice(0, 10) + '.json';
+    const name = '계획부-백업-' + new Date().toISOString().slice(0, 10) + '.json';
     const blob = new Blob([JSON.stringify({ app: 'budget-app', version: 1, savedAt: new Date().toISOString(), data: db }, null, 2)], { type: 'application/json' });
     const file = new File([blob], name, { type: 'application/json' });
     try {
@@ -512,3 +512,13 @@ document.addEventListener('visibilitychange', () => {
 });
 
 render();
+
+// 앱 표지 화면: 잠깐 보여준 뒤 사라짐(누르면 바로 닫힘)
+(function splash() {
+  const el = document.getElementById('splash');
+  if (!el) return;
+  let gone = false;
+  const hide = () => { if (gone) return; gone = true; el.classList.add('hide'); setTimeout(() => el.remove(), 400); };
+  el.addEventListener('click', hide);
+  setTimeout(hide, 1300);
+})();
