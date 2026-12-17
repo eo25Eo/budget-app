@@ -124,12 +124,13 @@ label.f input, .field { height: 46px; border: 1px solid var(--line); border-radi
 #splash.hide { opacity: 0; pointer-events: none; }
 .splash-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .splash-icon { width: 104px; height: 104px; margin-bottom: 26px; filter: drop-shadow(0 12px 24px rgba(44,85,201,.28)); animation: splash-in .5s ease-out both; }
-.splash-name { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; animation: splash-in .5s .08s ease-out both; }
-.splash-tag { margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: var(--text2); animation: splash-in .5s .16s ease-out both; }
-.splash-tag b { color: var(--blue); font-weight: 800; }
+.splash-name { margin: 0; font-size: 46px; font-weight: 900; letter-spacing: -0.075em; line-height: 1.22; color: var(--text); animation: splash-in .5s .08s ease-out both; }
+.splash-tag { margin: 14px 0 0; font-size: 18px; font-weight: 400; letter-spacing: -0.05em; line-height: 1.65; color: var(--text2); animation: splash-in .5s .16s ease-out both; }
+.splash-tag b { color: var(--blue); font-weight: 700; }
 .splash-foot { max-width: 432px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; text-align: center; animation: splash-in .5s .24s ease-out both; }
-.splash-foot p { margin: 0; font-size: 12px; color: var(--text3); }
-.splash-foot .btn { min-height: 56px; border-radius: 18px; font-size: 16px; }
+.splash-foot p { margin: 0; font-size: 12px; font-weight: 400; letter-spacing: -0.04em; color: var(--text3); }
+.splash-foot .btn { min-height: 58px; border-radius: 18px; font-family: inherit; font-size: 17px; font-weight: 700; color: #FFFFFF; background: var(--blue); }
+.splash-foot .btn:active { background: var(--blue-press); }
 #splash.quick .splash-foot { visibility: hidden; }
 @keyframes splash-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .splash-icon, .splash-name, .splash-tag, .splash-foot { animation: none; } #splash { transition: none; } }
