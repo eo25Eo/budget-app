@@ -40,7 +40,7 @@
 - 표지 글자 크기·굵기·자간은 사용자가 지정함: 이름 46px/900/-0.075em, 슬로건 18px/400/-0.05em(강조 700 블루), 안내 12px/-0.04em, 버튼 17px/700·높이 58px·둥글기 18px
 - 표지 글꼴: **앱에 넣은 Noto Sans KR 부분 글꼴** `fonts/splash-{regular,bold,black}.woff2`(표지 글자만, 합계 약 16KB, `font-family: 'SsulSplash'`, OFL 라이선스 `fonts/LICENSE.txt`). 기기마다 시스템 글꼴이 달라 시안과 다르게 보이던 문제 때문. **표지 문구를 바꾸면 부분 글꼴을 다시 만들어야 함**(fontTools `pyftsubset`, 없는 글자는 시스템 글꼴로 보임)
 - 처음 열 때는 `시작하기`를 눌러야 닫힘. 그 뒤로는 버튼 없이 약 1.3초 보였다가 저절로 닫힘(누르면 바로 닫힘). 본 적 있는지는 `localStorage`의 `budget-app-intro-seen` 키(`'1'`)에 따로 저장 — 가계부 데이터와 별개 (`app.js` 맨 아래)
-- 아이콘: 블루 바탕 위 체크한 흰 카드(쓴 만큼 기록) + 민트 칸(채운 것) + 점선 칸(앞으로 쓸 만큼). 원본은 `icon-source.svg`
+- 아이콘: 사용자가 준 이미지(1024×1024) — 블루 바탕 위 체크한 흰 카드(쓴 만큼 기록) + 민트 칸 + 점선 칸(앞으로 쓸 만큼). 원본은 `icon-source.png`. 표지에서는 `icon-512.png`를 그대로 씀
 
 ### 홈 화면
 - 상단 월 이동(‹ ›): 지난달 기록 보기. 지난달은 "지난달 기록" 배지와 함께 **읽기 전용**
@@ -76,8 +76,8 @@
 | `style.css` | 스타일 |
 | `manifest.webmanifest` | 홈 화면 앱 이름("쓸만큼")·아이콘 |
 | `sw.js` | 오프라인 캐시 (네트워크 우선, 실패 시 캐시) |
-| `icon-*.png`, `apple-touch-icon.png` | 앱 아이콘 (블루 바탕, 체크 카드 + 민트 칸 + 점선 칸). maskable은 안전 영역 안으로 78% 축소 |
-| `icon-source.svg` | 아이콘 원본(앱에서 쓰지 않음, 수정용) |
+| `icon-*.png`, `apple-touch-icon.png` | 앱 아이콘 (`icon-source.png`에서 만듦). `icon-512/192`는 모서리 둥글게, apple·maskable은 네모 그대로, maskable은 안전 영역 안으로 86% 축소 |
+| `icon-source.png` | 아이콘 원본 1024×1024 (앱에서 쓰지 않음, 수정용) |
 | `fonts/` | 표지 전용 부분 글꼴(woff2 3개)과 라이선스 |
 | `README.md` | 사용자용 설치 안내 |
 
