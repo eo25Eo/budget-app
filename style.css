@@ -18,7 +18,7 @@
   --c-bank: #2C55C9;      /* 입출금 블루 */
   --c-save: #0B7E8C;      /* 저축 청록 */
   --c-invest: #6B47D6;    /* 투자 보라 */
-  --c-etc: #5B6B8C;       /* 기타 회청 */
+  --c-etc: #C9700F;       /* 기타 주황 */
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--bg); }
